@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridge Line Heating & Cooling | Knoxville, TN HVAC</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: #111; background: #fff; overflow-x: hidden; }
+
+/* ── TOP BAR ── */
+.top-bar {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748b;
+}
+.top-bar a { color: #0f172a; text-decoration: none; font-weight: 600; }
+
+/* ── NAV ── */
+nav {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 12px rgba(0,0,0,.05);
+}
+.nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -.03em;
+}
+.nav-logo span { font-weight: 400; color: #94a3b8; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 14px;
+  color: #64748b;
+  text-decoration: none;
+  transition: color .15s;
+}
+.nav-links a:hover { color: #0f172a; }
+.nav-cta {
+  background: #0f172a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .15s;
+}
+.nav-cta:hover { background: #1e293b; }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,.78) 45%, rgba(0,0,0,.15) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 60px 56px;
+  max-width: 620px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,.9);
+  letter-spacing: .06em;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  margin-bottom: 18px;
+}
+.hero h1 em {
+  font-style: normal;
+  border-bottom: 3px solid #fff;
+  padding-bottom: 2px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,.65);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 460px;
+}
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 15px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .15s, transform .1s;
+}
+.btn-white:hover { background: #f1f5f9; transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .15s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.18); }
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #0f172a;
+}
+.stat {
+  padding: 24px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.stat-num.gold { color: #fbbf24; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 80px 0; }
+.eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #64748b; margin-bottom: 10px; }
+.section-title { font-family: 'Outfit', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 800; color: #0f172a; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px; }
+.section-body { font-size: 16px; color: #64748b; line-height: 1.75; max-width: 540px; }
+
+/* ── SERVICES ── */
+.services-bg { background: #f8fafc; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.service-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 22px;
+  transition: box-shadow .2s, transform .15s;
+}
+.service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); transform: translateY(-2px); }
+.service-icon { font-size: 28px; margin-bottom: 14px; }
+.service-name { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.service-desc { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+
+/* ── WHY US ── */
+.why-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.why-image {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 460px;
+}
+.why-image img { width: 100%; height: 100%; object-fit: cover; }
+.why-list { list-style: none; display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+.why-item { display: flex; gap: 16px; align-items: flex-start; }
+.why-check {
+  width: 32px; height: 32px;
+  background: #0f172a;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.why-item-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+.why-item-desc { font-size: 14px; color: #64748b; line-height: 1.6; }
+
+/* ── REVIEWS ── */
+.reviews-bg { background: #f8fafc; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+.review-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+.review-stars { color: #F59E0B; font-size: 14px; letter-spacing: 1px; margin-bottom: 14px; }
+.review-text { font-size: 14px; color: #475569; line-height: 1.75; margin-bottom: 20px; }
+.review-footer { display: flex; align-items: center; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 16px; }
+.review-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.reviewer-name { font-size: 13px; font-weight: 700; color: #0f172a; }
+.reviewer-loc { font-size: 11px; color: #94a3b8; }
+
+/* ── CTA ── */
+.cta-section {
+  background: #0f172a;
+  padding: 96px 40px;
+  text-align: center;
+}
+.cta-title { font-family: 'Outfit', sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 14px; }
+.cta-sub { font-size: 17px; color: rgba(255,255,255,.45); line-height: 1.65; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+/* ── FOOTER ── */
+footer { background: #020617; padding: 52px 40px 32px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-logo { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+.footer-logo span { font-weight: 400; color: rgba(255,255,255,.3); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,.25); line-height: 1.7; margin-top: 10px; max-width: 220px; }
+.footer-col h4 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,.45); text-decoration: none; margin-bottom: 9px; transition: color .15s; }
+.footer-col a:hover { color: rgba(255,255,255,.9); }
+.footer-divider { height: 1px; background: rgba(255,255,255,.06); margin-bottom: 24px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,.18); }
+.portfolio-badge { font-size: 11px; color: rgba(255,255,255,.15); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .top-bar { padding: 8px 20px; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 48px 24px; }
+  .hero h1 { font-size: 36px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-inner { grid-template-columns: 1fr; }
+  .why-image { height: 280px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .container { padding: 0 20px; }
+  .section { padding: 52px 0; }
+  .cta-section { padding: 64px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <span>Serving Knoxville &amp; East Tennessee since 2012</span>
+  <span>Mon–Sat 7am–7pm · Emergency 24/7 · <a href="tel:8655550173">📞 (865) 555-0173</a></span>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">RIDGE LINE <span>H&amp;C</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:8655550173" class="nav-cta">Free Estimate</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1400&q=85&auto=format&fit=crop" alt="Tennessee home exterior">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✓ A+ BBB · 12 Years · 4.9★ Google</div>
+    <h1>Knoxville HVAC that shows up<br><em>and gets it done.</em></h1>
+    <p class="hero-sub">No upsells. No runaround. Same-day service, honest pricing, and a 100% satisfaction guarantee — every single time.</p>
+    <div class="hero-btns">
+      <a href="tel:8655550173" class="btn-white">📞 Call Now — Free Estimate</a>
+      <a href="#services" class="btn-ghost">See Our Services</a>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">12+</div>
+    <div class="stat-label">Years in Knoxville</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num gold">4.9★</div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">A+</div>
+    <div class="stat-label">BBB Rated</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">$0</div>
+    <div class="stat-label">Free Estimates</div>
+  </div>
+</div>
+
+<!-- Services -->
+<div class="services-bg" id="services">
+  <div class="container">
+    <div class="section">
+      <div class="eyebrow">What We Do</div>
+      <div class="section-title">Everything HVAC, handled.</div>
+      <p class="section-body">From emergency repairs to full system installs — Ridge Line takes care of it all, fast and right the first time.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">❄️</div>
+          <div class="service-name">AC Repair</div>
+          <div class="service-desc">Same-day fixes for all makes and models. We don't leave until it's running right.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔥</div>
+          <div class="service-name">Heating & Furnace</div>
+          <div class="service-desc">Repair, tune-up, full replacement. Emergency service any time of year.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💳</div>
+          <div class="service-name">Financing Available</div>
+          <div class="service-desc">0% options on new systems. Don't let budget stop you from staying comfortable.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚙️</div>
+          <div class="service-name">Tune-Ups</div>
+          <div class="service-desc">Spring and fall maintenance to prevent breakdowns and extend system life.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Why Us -->
+<div id="why">
+  <div class="container">
+    <div class="section">
+      <div class="why-inner">
+        <div class="why-image">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=85&auto=format&fit=crop" alt="HVAC technician">
+        </div>
+        <div>
+          <div class="eyebrow">Why Ridge Line</div>
+          <div class="section-title">12 years of showing up.</div>
+          <p class="section-body">We've been serving Knoxville families since 2012. No upsells, no bait-and-switch pricing, no shortcuts.</p>
+          <ul class="why-list">
+            <li class="why-item">
+              <div class="why-check">✓</div>
+              <div><div class="why-item-title">Same-day service</div><div class="why-item-desc">We answer the phone and we show up the same day — not next week.</div></div>
+            </li>
+            <li class="why-item">
+              <div class="why-check">✓</div>
+              <div><div class="why-item-title">Honest flat-rate pricing</div><div class="why-item-desc">You know the price before we start. It doesn't change when the job is done.</div></div>
+            </li>
+            <li class="why-item">
+              <div class="why-check">✓</div>
+              <div><div class="why-item-title">100% satisfaction guarantee</div><div class="why-item-desc">If it's not right, we come back and make it right. No questions asked.</div></div>
+            </li>
+            <li class="why-item">
+              <div class="why-check">✓</div>
+              <div><div class="why-item-title">A+ BBB & 4.9★ Google</div><div class="why-item-desc">12 years of five-star reviews from real Knoxville homeowners.</div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reviews -->
+<div class="reviews-bg" id="reviews">
+  <div class="container">
+    <div class="section">
+      <div class="eyebrow">Reviews</div>
+      <div class="section-title">Knoxville says it best.</div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Ridge Line has been our go-to for 6 years. Honest pricing, show up when they say, always clean up after. Never had a bad experience."</div>
+          <div class="review-footer">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop&crop=face" alt="">
+            <div><div class="reviewer-name">Tom B.</div><div class="reviewer-loc">Knoxville, TN · Google Review</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Called on a Friday afternoon with a broken AC. They were here by 5pm and had it fixed before dinner. Incredibly fair price. These guys are the real deal."</div>
+          <div class="review-footer">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop&crop=face" alt="">
+            <div><div class="reviewer-name">Melissa R.</div><div class="reviewer-loc">Knoxville, TN · Google Review</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Got three quotes. Ridge Line was the most straightforward — no upsells, no drama, just a fair price and quality work. Furnace has run perfectly all winter."</div>
+          <div class="review-footer">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80&auto=format&fit=crop&crop=face" alt="">
+            <div><div class="reviewer-name">Dave K.</div><div class="reviewer-loc">Knoxville, TN · Google Review</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-title">Ready to get it fixed?</div>
+  <div class="cta-sub">One call and we're on the way. Same-day service, honest pricing, guaranteed satisfaction.</div>
+  <a href="tel:8655550173" class="btn-white" style="font-size:17px;padding:18px 40px;display:inline-flex;">📞 (865) 555-0173 — Free Estimate</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">RIDGE LINE <span>H&amp;C</span></div>
+        <div class="footer-tagline">Knoxville's honest HVAC company. Serving East Tennessee families since 2012.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">AC Repair</a>
+        <a href="#">Heating &amp; Furnace</a>
+        <a href="#">New Installations</a>
+        <a href="#">Tune-Ups</a>
+        <a href="#">Financing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Reviews</a>
+        <a href="#">Service Area</a>
+        <a href="#">BBB Profile</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:8655550173">📞 (865) 555-0173</a>
+        <a href="#">Knoxville, Tennessee</a>
+        <a href="#">Mon–Sat 7am–7pm</a>
+        <a href="#">24/7 Emergency</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Ridge Line Heating & Cooling · Licensed & Insured · Knoxville, TN</div>
+      <div class="portfolio-badge">Redesign concept by Forge Digital</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

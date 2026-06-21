@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Covington Heat & Air | Oklahoma City HVAC</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: #111; background: #fff; overflow-x: hidden; }
+
+/* ── TOP BAR ── */
+.top-bar {
+  background: #991B1B;
+  padding: 8px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,.9);
+  letter-spacing: .04em;
+}
+.top-bar a { color: #fff; text-decoration: none; background: rgba(255,255,255,.15); padding: 3px 12px; border-radius: 4px; }
+
+/* ── NAV ── */
+nav {
+  background: #1a1a1a;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.02em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 14px;
+  color: rgba(255,255,255,.5);
+  text-decoration: none;
+  transition: color .15s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  background: #991B1B;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .15s;
+}
+.nav-cta:hover { background: #7f1d1d; }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  margin-bottom: 18px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,.6);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-red {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #991B1B; color: #fff;
+  font-weight: 700; font-size: 15px;
+  padding: 15px 28px; border-radius: 8px;
+  text-decoration: none; transition: background .15s, transform .1s;
+}
+.btn-red:hover { background: #7f1d1d; transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff; font-weight: 500; font-size: 15px;
+  padding: 14px 28px; border-radius: 8px;
+  text-decoration: none; transition: background .15s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,.18); }
+
+/* Trust card */
+.hero-trust-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.3);
+}
+.trust-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #991B1B;
+  margin-bottom: 16px;
+}
+.trust-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.trust-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #333; }
+.trust-check { color: #16a34a; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.trust-divider { height: 1px; background: #f0f0f0; margin: 18px 0; }
+.trust-phone { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: #0f172a; text-align: center; text-decoration: none; display: block; }
+.trust-phone-label { font-size: 11px; color: #999; text-align: center; margin-top: 4px; }
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #111;
+}
+.stat {
+  padding: 24px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: #fff; line-height: 1; margin-bottom: 5px;
+}
+.stat-num.red { color: #fca5a5; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 80px 0; }
+.eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #991B1B; margin-bottom: 10px; }
+.section-title { font-family: 'Outfit', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 800; color: #0f172a; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px; }
+.section-body { font-size: 16px; color: #64748b; line-height: 1.75; max-width: 540px; }
+
+/* ── SERVICES ── */
+.services-bg { background: #f8fafc; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.service-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: box-shadow .2s, transform .15s;
+}
+.service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); transform: translateY(-2px); }
+.service-icon { font-size: 28px; margin-bottom: 14px; }
+.service-name { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.service-desc { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+
+/* ── ABOUT ── */
+.about-section { background: #1a1a1a; }
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 64px;
+  align-items: center;
+}
+.about-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 3/4; max-height: 460px; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.about-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #991B1B; margin-bottom: 12px; }
+.about-name { font-family: 'Outfit', sans-serif; font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -.02em; margin-bottom: 4px; }
+.about-role { font-size: 14px; color: rgba(255,255,255,.4); margin-bottom: 24px; }
+.about-quote {
+  font-size: 18px; color: rgba(255,255,255,.85);
+  line-height: 1.7; font-style: italic;
+  border-left: 3px solid #991B1B;
+  padding-left: 20px; margin-bottom: 20px;
+}
+.about-body { font-size: 15px; color: rgba(255,255,255,.5); line-height: 1.8; }
+
+/* ── REVIEWS ── */
+.reviews-bg { background: #f8fafc; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+.review-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+.review-stars { color: #F59E0B; font-size: 14px; letter-spacing: 1px; margin-bottom: 14px; }
+.review-text { font-size: 14px; color: #475569; line-height: 1.75; margin-bottom: 20px; }
+.review-footer { display: flex; align-items: center; gap: 12px; border-top: 1px solid #f1f5f9; padding-top: 16px; }
+.review-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.reviewer-name { font-size: 13px; font-weight: 700; color: #0f172a; }
+.reviewer-loc { font-size: 11px; color: #94a3b8; }
+
+/* ── CTA ── */
+.cta-section {
+  background: #991B1B;
+  padding: 96px 40px;
+  text-align: center;
+}
+.cta-title { font-family: 'Outfit', sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 14px; }
+.cta-sub { font-size: 17px; color: rgba(255,255,255,.6); line-height: 1.65; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; color: #991B1B;
+  font-weight: 700; font-size: 16px;
+  padding: 16px 36px; border-radius: 8px;
+  text-decoration: none; transition: background .15s, transform .1s;
+}
+.btn-white:hover { background: #f8fafc; transform: translateY(-1px); }
+
+/* ── FOOTER ── */
+footer { background: #0a0a0a; padding: 52px 40px 32px; }
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-logo { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,.25); line-height: 1.7; margin-top: 10px; max-width: 220px; }
+.footer-col h4 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,.45); text-decoration: none; margin-bottom: 9px; transition: color .15s; }
+.footer-col a:hover { color: rgba(255,255,255,.9); }
+.footer-divider { height: 1px; background: rgba(255,255,255,.06); margin-bottom: 24px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,.18); }
+.portfolio-badge { font-size: 11px; color: rgba(255,255,255,.15); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .top-bar { padding: 8px 20px; font-size: 11px; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-inner { grid-template-columns: 1fr; padding: 48px 24px; }
+  .hero-trust-card { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .about-inner { grid-template-columns: 1fr; }
+  .about-photo { max-height: 280px; aspect-ratio: auto; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .container { padding: 0 20px; }
+  .section { padding: 52px 0; }
+  .cta-section { padding: 64px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <span>⚡ 24/7 Emergency Service — Oklahoma City & Surrounding Areas</span>
+  <a href="tel:4055550192">📞 (405) 555-0192</a>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Covington Heat & Air</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:4055550192" class="nav-cta">Get Free Estimate</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1400&q=85&auto=format&fit=crop" alt="HVAC technician">
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Oklahoma City's Most Trusted HVAC · Since 2005</div>
+      <h1>19 years keeping<br>OKC comfortable.</h1>
+      <p class="hero-sub">Licensed, locally owned, available 24/7. When your system goes down, we show up — same day, every time.</p>
+      <div class="hero-btns">
+        <a href="tel:4055550192" class="btn-red">⚡ Emergency? Call Now</a>
+        <a href="#services" class="btn-ghost">Schedule Service</a>
+      </div>
+    </div>
+    <div class="hero-trust-card">
+      <div class="trust-card-title">Why Covington?</div>
+      <ul class="trust-list">
+        <li class="trust-item"><span class="trust-check">✓</span> 19 years in Oklahoma City</li>
+        <li class="trust-item"><span class="trust-check">✓</span> 24/7 emergency service</li>
+        <li class="trust-item"><span class="trust-check">✓</span> Same-day availability</li>
+        <li class="trust-item"><span class="trust-check">✓</span> 5★ Google rating</li>
+        <li class="trust-item"><span class="trust-check">✓</span> Financing available</li>
+        <li class="trust-item"><span class="trust-check">✓</span> No call centers — real locals</li>
+      </ul>
+      <div class="trust-divider"></div>
+      <a href="tel:4055550192" class="trust-phone">📞 (405) 555-0192</a>
+      <div class="trust-phone-label">Free estimates · Tap to call</div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">19+</div><div class="stat-label">Years in OKC</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Always On</div></div>
+  <div class="stat"><div class="stat-num red">5★</div><div class="stat-label">Google Rating</div></div>
+  <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Free Estimates</div></div>
+</div>
+
+<!-- Services -->
+<div class="services-bg" id="services">
+  <div class="container">
+    <div class="section">
+      <div class="eyebrow">What We Do</div>
+      <div class="section-title">Full-service HVAC, done right.</div>
+      <p class="section-body">From emergency repairs to complete system installs — we handle it all with 19 years of OKC experience behind every job.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">❄️</div>
+          <div class="service-name">AC Repair & Maintenance</div>
+          <div class="service-desc">Same-day service for all makes and models. We don't leave until it's right.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <div class="service-name">New AC Installation</div>
+          <div class="service-desc">Financing options available. No pressure, just honest recommendations that fit your budget.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔥</div>
+          <div class="service-name">Heating & Furnace</div>
+          <div class="service-desc">Repair, tune-up, and full replacement. Emergency heating service any time of year.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚙️</div>
+          <div class="service-name">Seasonal Tune-Ups</div>
+          <div class="service-desc">Prevent breakdowns before they happen and extend the life of your system.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💨</div>
+          <div class="service-name">Indoor Air Quality</div>
+          <div class="service-desc">Filters, purifiers, and humidity control. Breathe cleaner air in your home.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💳</div>
+          <div class="service-name">Financing Available</div>
+          <div class="service-desc">Don't let budget stop your family from staying comfortable. Flexible options available.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<div class="about-section" id="about">
+  <div class="container">
+    <div class="section">
+      <div class="about-inner">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=85&auto=format&fit=crop" alt="James Covington — Founder">
+        </div>
+        <div>
+          <div class="about-tag">Who We Are</div>
+          <div class="about-name">James Covington</div>
+          <div class="about-role">Founder & Lead Technician · Oklahoma City, OK</div>
+          <div class="about-quote">"I started this company because I was tired of seeing homeowners get ripped off. My name is on every job — and that means something."</div>
+          <div class="about-body">Born and raised in Oklahoma City. Started with one truck and a handshake in 2005. Nearly two decades later, we're still a family operation. No call centers, no subcontractors — just us. Every job gets the same care we'd give our own family's home.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reviews -->
+<div class="reviews-bg" id="reviews">
+  <div class="container">
+    <div class="section">
+      <div class="eyebrow">Reviews</div>
+      <div class="section-title">What OKC says about us.</div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Called at 10pm on a Sunday. Covington was at my house within the hour. Fixed it fast and the price was completely fair. Best HVAC in OKC."</div>
+          <div class="review-footer">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop&crop=face" alt="">
+            <div><div class="reviewer-name">Mike R.</div><div class="reviewer-loc">Oklahoma City, OK · Google Review</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"19 years says it all. Three visits over the years — every single one was professional, fast, and priced better than anyone else I've tried."</div>
+          <div class="review-footer">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&auto=format&fit=crop&crop=face" alt="">
+            <div><div class="reviewer-name">Teresa L.</div><div class="reviewer-loc">Edmond, OK · Google Review</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Replaced our whole system and the financing made it stress-free. On time, done in a day, cleaned up everything. Highly recommend."</div>
+          <div class="review-footer">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80&auto=format&fit=crop&crop=face" alt="">
+            <div><div class="reviewer-name">David W.</div><div class="reviewer-loc">Moore, OK · Google Review</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-title">AC out in the Oklahoma heat?</div>
+  <div class="cta-sub">We answer the phone. We show up. Same-day service, honest pricing — 19 years running.</div>
+  <a href="tel:4055550192" class="btn-white">📞 (405) 555-0192 — Free Estimate</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Covington Heat & Air</div>
+        <div class="footer-tagline">Oklahoma City's trusted HVAC company since 2005. Locally owned, always available.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">AC Repair</a>
+        <a href="#">AC Installation</a>
+        <a href="#">Heating & Furnace</a>
+        <a href="#">Tune-Ups</a>
+        <a href="#">Air Quality</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About James</a>
+        <a href="#">Reviews</a>
+        <a href="#">Service Area</a>
+        <a href="#">Financing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:4055550192">📞 (405) 555-0192</a>
+        <a href="#">Oklahoma City, OK</a>
+        <a href="#">24/7 Emergency</a>
+        <a href="#">Free Estimates</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Covington Heat & Air · Licensed & Insured · Oklahoma City, OK</div>
+      <div class="portfolio-badge">Redesign concept by Forge Digital</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
