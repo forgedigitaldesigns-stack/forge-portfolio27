@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peak Comfort HVAC — New Website Concept by Forge Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: #1a1a1a; background: #fff; }
+
+  /* ── MOCKUP BADGE ───────────────────────────────────── */
+  .forge-banner {
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .forge-banner a { color: #065F46; text-decoration: none; font-weight: 600; }
+  .score-badge {
+    background: #065F46;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.3) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    color: #fff;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #065F46;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #065F46;
+    color: #fff;
+    padding: 18px 36px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .hero-cta:hover { background: #059669; }
+  .hero-phone {
+    display: inline-block;
+    margin-left: 24px;
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* ── TRUST BAR ──────────────────────────────────────── */
+  .trust-bar {
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .trust-item strong {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.5px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── SERVICES ───────────────────────────────────────── */
+  .section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #065F46;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 48px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 32px 28px;
+    transition: box-shadow 0.2s;
+  }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+  .service-icon {
+    width: 48px;
+    height: 4px;
+    background: #065F46;
+    margin-bottom: 20px;
+    border-radius: 2px;
+  }
+  .service-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
+  .service-card p { font-size: 0.9rem; color: #6b7280; line-height: 1.6; }
+
+  /* ── PHOTO BREAK ────────────────────────────────────── */
+  .photo-break {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+  }
+  .photo-break img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  .photo-break-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-break-text {
+    text-align: center;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    max-width: 700px;
+    padding: 0 40px;
+    line-height: 1.2;
+  }
+
+  /* ── REVIEWS ────────────────────────────────────────── */
+  .reviews-section { background: #f9fafb; padding: 80px 0; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .stars { color: #FBBF24; font-size: 1.1rem; margin-bottom: 14px; }
+  .review-text { font-size: 0.95rem; line-height: 1.7; color: #374151; margin-bottom: 16px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    object-fit: cover; background: #e5e7eb;
+  }
+  .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+  .reviewer-city { font-size: 0.8rem; color: #9ca3af; }
+
+  /* ── CTA SECTION ────────────────────────────────────── */
+  .cta-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+  }
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    color: #fff;
+    text-align: center;
+  }
+  .cta-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .cta-content p { font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; }
+  .cta-btn {
+    display: inline-block;
+    background: #065F46;
+    color: #fff;
+    padding: 18px 42px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.85rem;
+  }
+  footer strong { color: #fff; }
+
+  @media (max-width: 640px) {
+    .hero-content { padding: 0 24px; }
+    .trust-bar { gap: 32px; }
+    .hero-phone { display: block; margin: 16px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Forge Digital watermark banner -->
+<div class="forge-banner">
+  ✦ Website concept designed by <a href="https://forge-digital-designs.netlify.app">Forge Digital</a> — this is a free mockup, not your live site
+</div>
+<p class="score-badge">Your current site scores <strong>31/100</strong> on Google mobile speed — this is what it could look like instead.</p>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1621905251189-c5de41a8f0c5?auto=format&fit=crop&w=1600&q=80" alt="HVAC technician at work" loading="eager">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Serving Tulsa &amp; Surrounding Areas</p>
+    <h1 class="hero-title">Peak Comfort HVAC</h1>
+    <p class="hero-sub">Fast, reliable heating and cooling service from a team your neighbors trust. Same-day appointments available.</p>
+    <a href="tel:(918) 555-0142" class="hero-cta">📞 Call Now — (918) 555-0142</a>
+    <a href="tel:(918) 555-0142" class="hero-phone">(918) 555-0142</a>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><strong>24/7</strong>Emergency Service</div>
+  <div class="trust-item"><strong>Same-Day</strong>Appointments</div>
+  <div class="trust-item"><strong>Licensed</strong>&amp; Insured</div>
+  <div class="trust-item"><strong>5-Star</strong>Reviews</div>
+</div>
+
+<!-- SERVICES -->
+<div class="section">
+  <p class="section-label">What We Do</p>
+  <h2 class="section-title">Heating &amp; Cooling<br>Done Right</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"></div>
+      <h3>AC Repair &amp; Installation</h3>
+      <p>Fast diagnosis and repair for all makes and models. New system installs done in a single day.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"></div>
+      <h3>Furnace &amp; Heating</h3>
+      <p>Keep your home warm all winter. We service gas, electric, and heat pump systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"></div>
+      <h3>Maintenance Plans</h3>
+      <p>Tune-ups twice a year mean fewer breakdowns and lower energy bills. Ask about our service plan.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"></div>
+      <h3>Emergency Service</h3>
+      <p>AC out on a 100° day? We pick up the phone and get there fast — day or night.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO BREAK -->
+<div class="photo-break">
+  <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80" alt="Comfortable home interior">
+  <div class="photo-break-overlay">
+    <p class="photo-break-text">"Your comfort is our only job."</p>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews-section">
+  <div class="section">
+    <p class="section-label">What Customers Say</p>
+    <h2 class="section-title">Trusted by Homeowners<br>Across Tulsa</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"AC went out on a Friday evening. They were at my house by 9am Saturday and had it running in two hours. Incredible service."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="">
+          <div><div class="reviewer-name">Sarah M.</div><div class="reviewer-city">Tulsa</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Fair pricing and they explained everything before they did any work. I won't use anyone else for my HVAC."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="">
+          <div><div class="reviewer-name">James T.</div><div class="reviewer-city">Tulsa</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Showed up on time, fixed the problem fast, left no mess. Exactly what you want from a service company."</p>
+        <div class="reviewer">
+          <img class="reviewer-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" alt="">
+          <div><div class="reviewer-name">Linda R.</div><div class="reviewer-city">Tulsa</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <img class="cta-bg" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80" alt="Home exterior">
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <h2>Ready to Schedule?</h2>
+    <p>Call us or request a free estimate online. We'll get back to you within the hour.</p>
+    <a href="tel:(918) 555-0142" class="cta-btn">📞 (918) 555-0142</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Peak Comfort HVAC</strong> · Tulsa · (918) 555-0142<br>
+  <span style="font-size:11px;margin-top:8px;display:block;">Website concept by <a href="https://forge-digital-designs.netlify.app" style="color:#065F46;text-decoration:none;">Forge Digital</a></span>
+</footer>
+
+</body>
+</html>

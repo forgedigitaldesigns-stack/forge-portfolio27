@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HVAC Redesign Business — Project Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E65C00;
+  --navy: #1B3A6B;
+  --red: #E24B4A;
+  --green: #1D9E75;
+  --bg: #F7F6F3;
+  --card: #FFFFFF;
+  --text: #1A1A1A;
+  --muted: #6B6B6B;
+  --border: #E5E3DD;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.wrapper { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+.header-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+.header-title { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+.header-sub { font-size: 15px; color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; margin-right: 6px; }
+.pill-green { background: #E1F5EE; color: #0F6E56; }
+.pill-amber { background: #FAEEDA; color: #854F0B; }
+.pill-blue { background: #E6F1FB; color: #185FA5; }
+.pill-red { background: #FCEBEB; color: #A32D2D; }
+.section { margin-bottom: 2.5rem; }
+.section-title { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 1rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 12px; }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.card-url { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.score-badge { font-size: 18px; font-weight: 600; padding: 4px 12px; border-radius: 8px; }
+.score-red { background: #FCEBEB; color: #A32D2D; }
+.score-amber { background: #FAEEDA; color: #854F0B; }
+.score-label { font-size: 13px; color: var(--muted); }
+.problem-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.problem-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text); }
+.problem-list li::before { content: "⚠"; color: #E65C00; flex-shrink: 0; margin-top: 1px; }
+.pitch-box { background: #F0F4FA; border-left: 3px solid var(--navy); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--text); line-height: 1.6; }
+.pitch-box strong { color: var(--navy); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat { background: var(--bg); border-radius: 8px; padding: 12px; text-align: center; }
+.stat-num { font-size: 22px; font-weight: 600; margin-bottom: 2px; }
+.stat-label { font-size: 11px; color: var(--muted); }
+.step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; color: var(--muted); background: var(--card); }
+.step-body { flex: 1; padding-top: 3px; }
+.step-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.code-block { background: #1A1A1A; color: #E5E3DD; border-radius: 8px; padding: 14px 16px; font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.7; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
+.tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-right: 4px; margin-bottom: 4px; }
+.email-block { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+.email-field { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+.email-label { color: var(--muted); min-width: 60px; flex-shrink: 0; }
+.email-val { color: var(--text); }
+.email-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text); }
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.check { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border); flex-shrink: 0; margin-top: 1px; }
+.highlight-box { background: #E1F5EE; border-radius: 10px; padding: 14px 16px; font-size: 13px; color: #085041; line-height: 1.6; margin-top: 10px; }
+.week-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.week-pill { font-size: 11px; font-weight: 600; padding: 3px 12px; border-radius: 20px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="header-label">Your business — HVAC website redesign</div>
+    <div class="header-title">Project Brief & Build Guide</div>
+    <div class="header-sub">Everything you need to build your 2 portfolio pieces and start pitching. Keep this open on Saturday.</div>
+    <div style="margin-top:12px">
+      <span class="pill pill-green">Week 1 active</span>
+      <span class="pill pill-amber">2 targets locked</span>
+      <span class="pill pill-blue">Niche: HVAC contractors</span>
+    </div>
+  </div>
+
+  <!-- BUSINESS OVERVIEW -->
+  <div class="section">
+    <div class="section-title">Your business</div>
+    <div class="two-col">
+      <div class="stat"><div class="stat-num" style="color:var(--green)">$2.5K–8K</div><div class="stat-label">Per deal</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--navy)">$50/mo</div><div class="stat-label">Tool costs to start</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--orange)">HVAC</div><div class="stat-label">Your niche</div></div>
+      <div class="stat"><div class="stat-num" style="color:var(--muted)">US</div><div class="stat-label">Target market</div></div>
+    </div>
+    <div class="highlight-box" style="margin-top:12px">
+      <strong>Your model:</strong> Agents find HVAC companies with bad websites, score them, generate redesign mockups, and send personalized cold emails automatically. You take calls and close deals. First 2 portfolio pieces built this weekend — no clients needed yet.
+    </div>
+  </div>
+
+  <!-- TARGET SITES -->
+  <div class="section">
+    <div class="section-title">Your 2 portfolio targets</div>
+
+    <!-- Site 1 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Heatwave Heroes Climate Solutions</div>
+          <div class="card-url">heatwaveheroeslincoln.com — Lincoln, NE</div>
+        </div>
+        <span class="pill pill-amber">Site #1</span>
+      </div>
+      <div class="score-row">
+        <span class="score-badge score-amber">54</span>
+        <span class="score-label">Mobile performance score — amber zone</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Other scores: Accessibility 95 · Best Practices 92 · SEO 100</div>
+      <ul class="problem-list">
+        <li>No phone number visible on homepage — customer can't call without hunting</li>
+        <li>Giant logo takes up 25% of screen before any content</li>
+        <li>Headline "Reliable HVAC Services for Dependable Prices" — completely generic</li>
+        <li>Massive text paragraph below fold — nobody reads this on mobile</li>
+        <li>CTA button cut off — not visible without scrolling</li>
+        <li>Zero trust signals — no reviews, no years in business, no license info</li>
+        <li>No emergency or same-day messaging anywhere</li>
+        <li>Brand new Squarespace site — owner built it themselves, no agency</li>
+      </ul>
+      <div class="pitch-box">
+        <strong>Pitch angle:</strong> "I noticed your site scored 54/100 on mobile performance — meaning Google is likely ranking you lower than competitors. More importantly, a homeowner whose AC breaks at 9pm can't find your phone number without scrolling. Here's what your homepage could look like instead..."
+      </div>
+    </div>
+
+    <!-- Site 2 -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Covington Heat & Air</div>
+          <div class="card-url">covingtonheatair.com — Oklahoma City, OK</div>
+        </div>
+        <span class="pill pill-red">Site #2</span>
+      </div>
+      <div class="score-row">
+        <span class="score-badge score-red">43</span>
+        <span class="score-label">Mobile performance score — red zone</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Other scores: Accessibility 86 · Best Practices 100 · SEO 92</div>
+      <ul class="problem-list">
+        <li>43/100 performance — in the red, Google penalizes this heavily</li>
+        <li>Dark cluttered background photo of machinery — not trustworthy</li>
+        <li>All-caps aggressive typography feels dated and generic</li>
+        <li>19 years of credibility completely buried in wall-of-text bullets</li>
+        <li>No human face or personal element — feels corporate not local</li>
+        <li>Bloated WordPress/Elementor build causing slow load</li>
+        <li>Competing colors (blue subheadline vs black headline) look unprofessional</li>
+        <li>24/7 emergency offering not prominent enough for an emergency business</li>
+      </ul>
+      <div class="pitch-box">
+        <strong>Pitch angle:</strong> "Your site scored 43/100 on mobile — that's costing you Google rankings right now. You've been in business 19 years but your website isn't showing that credibility. I redesigned your homepage to fix both problems. Take a look..."
+      </div>
+    </div>
+  </div>
+
+  <!-- REDESIGN BUILD GUIDE -->
+  <div class="section">
+    <div class="section-title">Saturday build guide — Framer</div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">Heatwave Heroes — build instructions</div>
+      <div class="card-url" style="margin-bottom:14px">Follow this order in Framer</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Open Framer & start a blank project</div>
+          <div class="step-desc">Go to framer.com, click New Project, choose Blank. Don't use a template — you'll build from the concept below.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Set mobile frame (375px wide)</div>
+          <div class="step-desc">Click the frame tool, set width to 375px. This is iPhone size — what your before/after screenshots will be taken in.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Paste this into Framer AI (sparkle icon, top toolbar)</div>
+          <div class="code-block">"Homepage for a small HVAC company called Heatwave Heroes Climate Solutions in Lincoln, Nebraska. Solo owner-operator, friendly and trustworthy tone. Modern clean design, white background, bold orange accent color (#E65C00). Top bar with phone number (402) 413-9893. Hero section headline: 'AC broken? We'll be there today.' Subheadline: 'Same-day heating and cooling service for homes and small businesses in Lincoln, NE. Licensed, local, honest pricing.' Large orange call button: 'Call Now — Free Estimate.' Three trust badges: Same Day Service, Licensed & Insured, Free Estimates. Services section with 4 cards: AC Repair, Heating, Maintenance, Duct Cleaning. Short about section: owner Austin Bolles, master HVAC contractor. Two 5-star review cards. Bottom CTA section orange background with phone number."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Colors to use</div>
+          <div class="step-desc">Primary: #E65C00 (orange) · Background: #FFFFFF · Secondary bg: #FFF8F5 · Text: #1A1A1A · Muted: #6B6B6B</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Screenshot the finished mobile view</div>
+          <div class="step-desc">In Framer: View → Preview → switch to mobile. Screenshot the full page. This is your "after" image for the pitch.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">Covington Heat & Air — build instructions</div>
+      <div class="card-url" style="margin-bottom:14px">Build this second — same process</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Paste this into Framer AI</div>
+          <div class="code-block">"Homepage for an HVAC company called Covington Heat & Air in Oklahoma City, Oklahoma. 19 years in business, locally owned, 24/7 emergency service. Professional, trustworthy tone. Dark navy (#1B3A6B) and white color scheme with a red emergency accent (#E24B4A). Top bar showing '24/7 Emergency Service' and phone number (405) 568-9463. Hero section headline: 'OKC's most trusted HVAC company — same day, every day.' Emergency call button in red: 'Emergency? Call Now 24/7.' Schedule button in navy. Three trust badges: 24/7 Emergency, 1-Year Warranty, Financing Available. Stats section navy background: 19+ Years, 24/7 Service, 100% Locally Owned. Services: AC Repair, AC Installation, Heating, Tune-Ups. Two 5-star review cards from OKC customers. Bottom CTA red background with phone number."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Colors to use</div>
+          <div class="step-desc">Primary: #1B3A6B (navy) · Emergency: #E24B4A (red) · Background: #FFFFFF · Secondary bg: #F0F4FA · Text: #1A1A1A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLD EMAIL TEMPLATES -->
+  <div class="section">
+    <div class="section-title">Cold email templates — ready to send</div>
+
+    <div style="margin-bottom:8px;font-size:13px;color:var(--muted)">Email 1 — Heatwave Heroes (send after portfolio is built)</div>
+    <div class="email-block">
+      <div class="email-field"><span class="email-label">To:</span><span class="email-val">[owner email — find on contact page]</span></div>
+      <div class="email-field"><span class="email-label">Subject:</span><span class="email-val">Your website scored 54/100 on mobile — here's what that means</span></div>
+      <div class="email-body">
+        Hi [Name],<br><br>
+        I ran a quick audit on heatwaveheroeslincoln.com and your mobile performance score came back at 54/100 — that's putting you below competitors in Google's rankings right now.<br><br>
+        The bigger issue: a homeowner whose AC breaks at 9pm can't find your phone number without scrolling. For an emergency service business, that's lost calls every week.<br><br>
+        I redesigned your homepage to fix both problems. Here's the before and after: [LINK TO MOCKUP]<br><br>
+        Happy to build the real thing for you — no obligation to look.<br><br>
+        — [Your name]
+      </div>
+    </div>
+
+    <div style="margin:16px 0 8px;font-size:13px;color:var(--muted)">Email 1 — Covington Heat & Air</div>
+    <div class="email-block">
+      <div class="email-field"><span class="email-label">To:</span><span class="email-val">[owner email — find on contact page]</span></div>
+      <div class="email-field"><span class="email-label">Subject:</span><span class="email-val">19 years in OKC — your website isn't showing it</span></div>
+      <div class="email-body">
+        Hi [Name],<br><br>
+        Covington Heat & Air's mobile site scored 43/100 on performance — red zone, meaning Google is actively ranking you lower than newer competitors right now.<br><br>
+        More importantly: 19 years in business is a huge trust signal, but it's buried in your current design. A customer choosing between you and a competitor with a cleaner site often picks the cleaner site, even if you're better.<br><br>
+        I rebuilt your homepage to fix the speed issue and put your 19 years front and center. Here's the preview: [LINK TO MOCKUP]<br><br>
+        Worth a 15-minute call if you're interested.<br><br>
+        — [Your name]
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 1 CHECKLIST -->
+  <div class="section">
+    <div class="section-title">Week 1 checklist</div>
+    <div class="card">
+      <ul class="checklist">
+        <li><div class="check" style="background:#1D9E75;border-color:#1D9E75"></div>Framer account created ✓</li>
+        <li><div class="check" style="background:#1D9E75;border-color:#1D9E75"></div>Watched Framer tutorial ✓</li>
+        <li><div class="check" style="background:#1D9E75;border-color:#1D9E75"></div>Target site #1 found — Heatwave Heroes (score: 54) ✓</li>
+        <li><div class="check" style="background:#1D9E75;border-color:#1D9E75"></div>Target site #2 found — Covington Heat & Air (score: 43) ✓</li>
+        <li><div class="check" style="background:#1D9E75;border-color:#1D9E75"></div>Before screenshots taken on mobile ✓</li>
+        <li><div class="check"></div>Sign up for Claude Pro — claude.ai ($20/mo)</li>
+        <li><div class="check"></div>Build Heatwave Heroes redesign in Framer (Saturday)</li>
+        <li><div class="check"></div>Build Covington redesign in Framer (Saturday)</li>
+        <li><div class="check"></div>Take after screenshots of both redesigns</li>
+        <li><div class="check"></div>Build portfolio page — name, what you do, 2 before/afters, contact form</li>
+        <li><div class="check"></div>Publish portfolio page live on Framer</li>
+        <li><div class="check"></div>Find owner email addresses for both companies</li>
+        <li><div class="check"></div>Send email #1 to Heatwave Heroes</li>
+        <li><div class="check"></div>Send email #1 to Covington Heat & Air</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section">
+    <div class="section-title">What to charge</div>
+    <div class="two-col">
+      <div class="card" style="border-top:3px solid var(--orange)">
+        <div class="card-title">Starter</div>
+        <div style="font-size:22px;font-weight:600;margin:8px 0;color:var(--orange)">$1,500–$3K</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6">5-page site · Template-based · Mobile responsive · Basic SEO · Contact form</div>
+        <div style="font-size:12px;margin-top:8px;color:var(--muted)">Offer this for your first 2 clients to build portfolio</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--navy)">
+        <div class="card-title">Standard</div>
+        <div style="font-size:22px;font-weight:600;margin:8px 0;color:var(--navy)">$3K–$6K</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6">10-page site · Custom design · On-page SEO · Google Analytics · 3 months support</div>
+        <div style="font-size:12px;margin-top:8px;color:var(--muted)">Your main offer from client 3 onwards</div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <strong>Always add:</strong> $200/mo maintenance retainer after delivery. Hosting, updates, security, one design tweak per month. Most clients say yes — it becomes your baseline recurring income.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="font-size:12px;color:var(--muted);text-align:center">Built with Claude · Your HVAC redesign business · Week 1 of 4</div>
+
+</div>
+</body>
+</html>
